@@ -67,6 +67,9 @@ class pwd(Command):
     def execute(self):
         self.fm.notify('PWD: ' + str(self.fm.thisdir), duration=10, bad=False)
 
+class P(pwd):
+    pass
+
 
 class print(Command):
     def execute(self):
