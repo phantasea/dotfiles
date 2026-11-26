@@ -65,10 +65,7 @@ class filter_ext_type(Command):
 
 class pwd(Command):
     def execute(self):
-        self.fm.notify('PWD: ' + str(self.fm.thisdir), duration=10, bad=False)
-
-class P(pwd):
-    pass
+        self.fm.notify('CWD: ' + str(self.fm.thisdir), duration=10, bad=False)
 
 
 class print(Command):
@@ -149,7 +146,6 @@ class zip(Command):
             for fobj in cwd.marked_items[:]:
                 cwd.mark_item(fobj, 0)
 
-
 class z(zip):
     pass
 
@@ -170,9 +166,6 @@ class ZIP(Command):
         if cwd.marked_items:
             for fobj in cwd.marked_items[:]:
                 cwd.mark_item(fobj, 0)
-
-class Z(ZIP):
-    pass
 
 
 class subst(Command):
