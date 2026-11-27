@@ -83,10 +83,35 @@ class g(Command):
         if not command:
             command = 'print'
 
-        if self.fm.settings.gcmd_running == True:
+        cwd = self.fm.thisdir
+        if cwd.marked_items:
             self.fm.execute_console('scout -mrsK ' + pattern)
         else:
             self.fm.execute_console('scout -mrsX ' + pattern)
+
+        if not cwd.marked_items:
+            self.fm.notify("None matched for: %s" % self.fm.ui.console.line, duration=8)
+            return
+
+        if len(cwd.marked_items) == len(cwd.files):
+            self.fm.notify("All matched for: %s" % self.fm.ui.console.line, duration=8)
+            return
+
+        self.fm.execute_console(command)
+
+
+class v(Command):
+    def execute(self):
+        pattern = self.arg(1)
+        command = self.rest(2)
+        if not command:
+            command = 'print'
+
+        cwd = self.fm.thisdir
+        if cwd.marked_items:
+            self.fm.execute_console('scout -mrsvK ' + pattern)
+        else:
+            self.fm.execute_console('scout -mrsvX ' + pattern)
 
         cwd = self.fm.thisdir
         if not cwd.marked_items:
@@ -97,38 +122,10 @@ class g(Command):
             self.fm.notify("All matched for: %s" % self.fm.ui.console.line, duration=8)
             return
 
-        self.fm.settings.gcmd_running = True
         self.fm.execute_console(command)
-        self.fm.settings.gcmd_running = False
 
 
-class v(Command):
-    def execute(self):
-        pattern = self.arg(1)
-        command = self.rest(2)
-        if not command:
-            command = 'print'
-
-        if self.fm.settings.gcmd_running == True:
-            self.fm.execute_console('scout -mrsvK ' + pattern)
-        else:
-            self.fm.execute_console('scout -mrsvX ' + pattern)
-
-        cwd = self.fm.thisdir
-        if not cwd.marked_items:
-            self.fm.notify("None matched for /" + pattern + "/")
-            return
-
-        if len(cwd.marked_items) == len(cwd.files):
-            self.fm.notify("All matched for /" + pattern + "/")
-            return
-
-        self.fm.settings.gcmd_running = True
-        self.fm.execute_console(command)
-        self.fm.settings.gcmd_running = False
-
-
-class zip(Command):
+class zipfold(Command):
     def execute(self):
         cwd = self.fm.thisdir
         if not cwd.marked_items:
@@ -146,11 +143,11 @@ class zip(Command):
             for fobj in cwd.marked_items[:]:
                 cwd.mark_item(fobj, 0)
 
-class z(zip):
+class z(zipfold):
     pass
 
 
-class ZIP(Command):
+class zipinvfold(Command):
     def execute(self):
         cwd = self.fm.thisdir
         if not cwd.marked_items:
