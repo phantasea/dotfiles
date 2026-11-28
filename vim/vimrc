@@ -194,7 +194,6 @@ vnoremap   <C-K>    <PageUp>zz
 nnoremap   <C-N>    :bnext<CR>
 nnoremap   <C-P>    :bprev<CR>
 nnoremap   <C-S>    :update<cr>
-nnoremap   <C-U>    <C-T>
 nnoremap   <C-Y>    :History<CR>
 
 "vnoremap  #    y:let @/=@"<CR>N

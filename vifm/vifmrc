@@ -155,6 +155,7 @@ nnoremap  <c-b>  :tree!<cr>
 nnoremap  <c-c>  :history<cr>
 vnoremap  <c-c>  :history<cr>
 nnoremap  <c-d>  :ffdirs<cr>
+nnoremap  <c-d>  :dragdrop<cr>
 nnoremap  <c-e>  :ffedit<cr>
 nnoremap  <c-f>  :fffave<cr>
 nnoremap  <c-g>  :ffgoto<cr>
@@ -273,7 +274,7 @@ nnoremap  aa :%select<cr>
 vnoremap  aa :%select<cr>
 nnoremap  ac :%copy<cr>
 nnoremap  ad :%delete<cr>
-nnoremap  aD :%DELETE<cr>
+nnoremap  aD :%delete!<cr>
 nnoremap  ae :%edit<cr>
 nnoremap  am :%chmod<space>
 nnoremap  ar :%rename<cr>
@@ -322,7 +323,7 @@ nnoremap gD  :select//i|D<C-R>=setcmdpos(8)<cr>
 nnoremap <input> gd :seltodeltemp<cr>
 nnoremap <input> gD :seltodelperm<cr>
 nnoremap gd  :g//d<left><left>
-nnoremap gD  :g//D<left><left>
+nnoremap gD  :g//d!<left><left>
 nnoremap  e  :edit %c<cr>
 mnoremap  e  v
 qnoremap  e  v
@@ -454,7 +455,7 @@ nnoremap  zn :view next<cr>
 nnoremap  zp :view prev<cr>
 nnoremap  zv :explore<cr>
 nnoremap  zx :screen<cr>
-nnoremap gz  :archive<cr>
+nnoremap gz  :archive<space>filename<C-R>=setcmdpos(9)<cr>
 
 " keymaps-6 misc {{{
 "nnoremap <c-h> :if paneisat('left')   | exec '!tmux select-pane -L %i' | else | exec 'wincmd h' | endif<cr>
@@ -710,6 +711,7 @@ command! smartHI
      \ |   exec 'norm! H'
      \ | endif
 
+"use [count]H for smartHI, [cound]L for smartLO
 command! smartLO
      \ : if v:count > 0
      \ |   exec '.+'.v:count
@@ -892,6 +894,7 @@ command! ctags    ctags -R . %i
 command! df       df -h %m 2>/dev/null
 command! du       ncdu .
 command! ps       pstree %m
+command! gz       tar -czf temp.tar.gz %f
 command! uz       tar -zxf %c %i
 command! uj       tar -jxf %c %i
 command! mkcd     :mkdir %a | cd %a
@@ -903,6 +906,7 @@ command! mpvcli   mpv --vo=drm %c
 command! mplgui   mplayer -vo x11 %c
 command! weather  curl --silent wttr.in | bat
 command! filelist ls -p | grep -v / | sort -t' ' -k2 %q
+command! dragdrop dragon -a -x %f
 
 command! extract  extract %c %i
 command! extractA aunpack -e %f &>/dev/null &
