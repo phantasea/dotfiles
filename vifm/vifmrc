@@ -284,6 +284,8 @@ nnoremap  ax :%move<cr>
 nnoremap  ay :%yank<cr>
 nnoremap  av ggVG
 vnoremap  av ggoG
+nnoremap  a? :nmap a<cr>
+vnoremap  a? :vmap a<cr>
 qnoremap  a  <nop>
 qnoremap  A  <nop>
 nnoremap  A  za
@@ -305,6 +307,8 @@ nnoremap  co :copyout<cr>
 vnoremap  co :copyout<cr>
 nnoremap  cs :colorscheme<space><tab>
 nnoremap  ct :!touch -m -t 202612312058 %f<left><left><left>
+nnoremap  c? :nmap c<cr>
+vnoremap  c? :vmap c<cr>
 nnoremap  C  :clone<cr>
 vnoremap  C  :clone<cr>
 nnoremap gc  :g//p<left><left>
@@ -316,6 +320,8 @@ nnoremap  di do
 nnoremap  do dp
 nnoremap  ds :unselect//i<left><left>
 nnoremap  d\ dS
+nnoremap  d? :nmap d<cr>
+vnoremap  d? :vmap d<cr>
 nnoremap  D  DD
 nnoremap gd  :select//i|d<C-R>=setcmdpos(8)<cr>
 nnoremap gD  :select//i|d!<C-R>=setcmdpos(8)<cr>
@@ -331,6 +337,8 @@ nnoremap  E  e
 nnoremap ge  :empty<cr>
 nnoremap gf  :find<space>
 nnoremap gF  :filter//i<left><left>
+nnoremap  g? :nmap g<cr>
+vnoremap  g? :vmap g<cr>
 mnoremap  h  q
 dnoremap  h  q
 qnoremap  i  <nop>
@@ -360,6 +368,8 @@ nnoremap  mm :mmap<cr>
 nnoremap  mn :nmap<cr>
 nnoremap  mq :qmap<cr>
 nnoremap  mv :vmap<cr>
+nnoremap  m? :nmap m<cr>
+vnoremap  m? :vmap m<cr>
 nnoremap gm  :copen<cr>
 nnoremap gn  :naviview<cr>
 nnoremap  oo =
@@ -370,6 +380,8 @@ nnoremap  ol zL
 nnoremap  or zS
 nnoremap  os :invert s<cr>zf
 nnoremap  o. zA
+nnoremap  o? :nmap o<cr>
+vnoremap  o? :vmap o<cr>
 nnoremap  O  gO
 nnoremap go  :goto<space>
 qnoremap  p  N
@@ -418,6 +430,8 @@ nnoremap  s> <c-w>>
 nnoremap  s= <c-w>=
 nnoremap  s| <c-w>|
 nnoremap  s_ <c-w>_
+nnoremap  s? :nmap s<cr>
+vnoremap  s? :vmap s<cr>
 nnoremap  S  :s//g<left><left>
 vnoremap  S  :s//g<left><left>
 nnoremap gs  :select!//i<left><left>
@@ -440,6 +454,8 @@ nnoremap  xo :moveout<cr>
 vnoremap  xo :moveout<cr>
 nnoremap  xx :systmove<cr>
 nnoremap  xw :!tmux split "watch -n 8 tsp"<cr>
+nnoremap  x? :nmap x<cr>
+vnoremap  x? :vmap x<cr>
 nnoremap gx  :extract<cr>
 nnoremap  y  yy
 nnoremap gy  "Ryy
@@ -455,6 +471,8 @@ nnoremap  zn :view next<cr>
 nnoremap  zp :view prev<cr>
 nnoremap  zv :explore<cr>
 nnoremap  zx :screen<cr>
+nnoremap  z? :nmap z<cr>
+vnoremap  z? :vmap z<cr>
 nnoremap gz  :archive<space>filename<C-R>=setcmdpos(9)<cr>
 
 " keymaps-6 misc {{{
@@ -517,7 +535,7 @@ set lsoptions=transposed,columncount:0
 set milleroptions=lsize:2,csize:5,rsize:3,rpreview:dirs
 set navoptions="open:dirs"
 set sessionoptions=tui,tabs,savedirs,ratings
-set suggestoptions=normal,visual,view,keys,marks,registers:5,delay:1000
+set suggestoptions=normal,visual,view,registers:5,delay:1000
 set tuioptions="uv"
 set uioptions=
 
