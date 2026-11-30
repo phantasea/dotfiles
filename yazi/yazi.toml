@@ -51,7 +51,7 @@ download = [
 	{ run = "ya emit download %S",        desc = "Download" },
 ]
 imgview = [
-	{ run = "imgview %s1", desc = "Open", for = "linux" },
+	{ run = "imgopen %s1", desc = "Open", for = "linux" },
 ]
 
 [open]
@@ -61,7 +61,7 @@ rules = [
 	# Text
 	{ mime = "text/*", use = [ "edit", "reveal" ] },
 	# Image
-	{ mime = "image/*", use = [ "imgview", "reveal" ] },
+	{ mime = "image/*", use = [ "imgopen", "reveal" ] },
 	# Media
 	{ mime = "{audio,video}/*", use = [ "play", "reveal" ] },
 	# Archive

@@ -107,7 +107,7 @@
 N:(.*\.clifm$|clifmrc)=vimux
 
 # Digital books
-N:.*\.epub$=epubview
+N:.*\.epub$=epubopen
 X:^image/vnd\.djvu.*=djview %x;zathura %x;xreader %x;papers %x;evince %x;atril %x
 X:N:.*\.fb2$=mupdf %x;zathura %x;xreader %x;ebook-viewer %x;FBReader %x;foliate %x
 X:N:.*\.mobi$=mupdf %x;ebook-viewer %x;FBReader %x;foliate %x
@@ -129,7 +129,7 @@ X:inode/directory=xterm -e clifm %x;xterm -e vifm %x;pcmanfm %x;thunar %x;xterm 
 # Web content
 #X:^text/html$=$BROWSER;surf %x;vimprobable %x;vimprobable2 %x;qutebrowser %x;dwb %x;jumanji %x;luakit %x;uzbl %x;uzbl-tabbed %x;uzbl-browser %x;uzbl-core %x;iceweasel %x;midori %x;opera %x;firefox %x;seamonkey %x;brave %x;chromium-browser %x;chromium %x;google-chrome %x;epiphany %x;konqueror %x;elinks;links2;links;lynx;w3m
 #!X:^text/html$=$BROWSER;elinks;links2;links;lynx;w3m
-^text/html$=webview
+^text/html$=webopen
 
 # Text
 #X:^(text|application)/rtf$=libreoffice %x;soffice %x;ooffice %x
@@ -150,7 +150,7 @@ X:^application/(gzip|java-archive|vnd.(debian.binary-package|ms-cab-compressed|r
 
 # PDFs
 #X:^application/pdf$=mupdf %x;sioyek %x;llpp %x;lpdf %x;zathura %x;mupdf-x11 %x;apvlv %x;xpdf %x;xreader %x;papers %x;evince %x;atril %x;okular %x;epdfview %x;qpdfview %x
-^application/pdf$=pdfview
+^application/pdf$=pdfopen
 
 # images
 #X:^image/gif$=animate %x;pqiv %x;sxiv -a %x;nsxiv -a %x;feh %x
@@ -158,7 +158,7 @@ X:^application/(gzip|java-archive|vnd.(debian.binary-package|ms-cab-compressed|r
 #X:^image/x-xcf$=gimp %x
 #X:^image/.*=imv %x;nsxiv %x;sxiv %x;pqiv %x;qview %x;qimgv %x;viewnior %x;oculante %x;mirage %x;ristretto %x;xviewer %x;nomacs %x;geeqie %x;gpicview %x;gthumb %x;gwenview %x;shotwell %x;loupe %x;eog %x;eom %x;mcomix %x;feh %x;display %x;gimp %x;krita %x
 #!X:^image/.*=fim;img2txt;cacaview;fbi;fbv;zgv
-^image/.*=imgview
+^image/.*=imgopen
 
 # Video
 #X:^video/.*|application/(x-shockwave-flash|vnd.rn-realmedia|mxf)=mpv %x;mplayer %x;mplayer2 %x;ffplay %x;vlc %x;iina %x

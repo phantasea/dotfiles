@@ -8,7 +8,7 @@
 text/plain; vimux %s
 text/html; w3m -I %{charset} -T text/html; copiousoutput;
 text/html; elinks -dump -default-mime-type %t %s; copiousoutput
-image/*; imgview %s
+image/*; imgopen %s
 video/*; vidplay %s
 audio/*; audplay %s
 application/pdf; fileopen %s ;
