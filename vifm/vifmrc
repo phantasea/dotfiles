@@ -257,8 +257,9 @@ nnoremap  @  :cyclesort<cr>
 nnoremap  #  :cyclenumber<cr>
 nnoremap  ?  :file<space><tab>
 nnoremap  \  :smartinvert<cr>
+nnoremap  \  :invert x<cr>
 vnoremap  \  :invert s<cr>
-nnoremap g\  :invert f<cr>
+nnoremap f\  :invert f<cr>
 nnoremap  _  :!lsattr -d %c %S<cr>
 nnoremap  |  <c-w>=
 nnoremap  <  :vswinmoveleft<cr>
