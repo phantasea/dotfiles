@@ -165,6 +165,36 @@ class zipinvfold(Command):
                 cwd.mark_item(fobj, 0)
 
 
+class copyout(Command):
+    def execute(self):
+        self.fm.execute_console('copy')
+        self.fm.execute_console('tab_move 1')
+        self.fm.execute_console('paste')
+        self.fm.execute_console('uncut')
+        self.fm.execute_console('tab_move -1')
+
+        cwd = self.fm.thisdir
+        if cwd.marked_items:
+            for fobj in cwd.marked_items[:]:
+                cwd.mark_item(fobj, 0)
+
+class co(copyout):
+    pass
+
+
+class moveout(Command):
+    def execute(self):
+        self.fm.execute_console('cut')
+        self.fm.execute_console('tab_move 1')
+        self.fm.execute_console('paste')
+        self.fm.execute_console('uncut')
+        self.fm.execute_console('tab_move -1')
+        self.fm.execute_console('reload_cwd')
+
+class mo(moveout):
+    pass
+
+
 class subst(Command):
     """
     :subst <pattern> [replace] [flags]

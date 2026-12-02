@@ -457,7 +457,7 @@ nnoremap  xx :systmove<cr>
 nnoremap  xw :!tmux split "watch -n 8 tsp"<cr>
 nnoremap  x? :nmap x<cr>
 vnoremap  x? :vmap x<cr>
-nnoremap gx  :g//xo<left><left><left>
+nnoremap gx  :g//mo<left><left><left>
 nnoremap  y  yy
 nnoremap gy  "Ryy
 nnoremap  Y  :yankbasename<cr>:echo expand('%"c') "is yanked"<cr>
