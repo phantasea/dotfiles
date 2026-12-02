@@ -312,7 +312,7 @@ nnoremap  c? :nmap c<cr>
 vnoremap  c? :vmap c<cr>
 nnoremap  C  :clone<cr>
 vnoremap  C  :clone<cr>
-nnoremap gc  :g//p<left><left>
+nnoremap gc  :g//co<left><left><left>
 nnoremap  da :%delete<cr>
 nnoremap  dc :compare<cr>
 nnoremap  dd :delete<cr>
@@ -330,7 +330,7 @@ nnoremap gD  :select//i|D<C-R>=setcmdpos(8)<cr>
 nnoremap <input> gd :seltodeltemp<cr>
 nnoremap <input> gD :seltodelperm<cr>
 nnoremap gd  :g//d<left><left>
-nnoremap gD  :g//d!<left><left>
+nnoremap gD  :g//d!<left><left><left>
 nnoremap  e  :edit %c<cr>
 mnoremap  e  v
 qnoremap  e  v
@@ -433,7 +433,7 @@ nnoremap  s| <c-w>|
 nnoremap  s_ <c-w>_
 nnoremap  s? :nmap s<cr>
 vnoremap  s? :vmap s<cr>
-nnoremap  S  :s//g<left><left>
+nnoremap  S  :%s//g<left><left>
 vnoremap  S  :s//g<left><left>
 nnoremap gs  :select!//i<left><left>
 nnoremap  t  tj
@@ -457,7 +457,7 @@ nnoremap  xx :systmove<cr>
 nnoremap  xw :!tmux split "watch -n 8 tsp"<cr>
 nnoremap  x? :nmap x<cr>
 vnoremap  x? :vmap x<cr>
-nnoremap gx  :extract<cr>
+nnoremap gx  :g//xo<left><left><left>
 nnoremap  y  yy
 nnoremap gy  "Ryy
 nnoremap  Y  :yankbasename<cr>:echo expand('%"c') "is yanked"<cr>
@@ -474,7 +474,8 @@ nnoremap  zv :explore<cr>
 nnoremap  zx :screen<cr>
 nnoremap  z? :nmap z<cr>
 vnoremap  z? :vmap z<cr>
-nnoremap gz  :archive<space>filename<C-R>=setcmdpos(9)<cr>
+nnoremap gz  :extract<cr>
+nnoremap gZ  :archive<space>filename<C-R>=setcmdpos(9)<cr>
 
 " keymaps-6 misc {{{
 "nnoremap <c-h> :if paneisat('left')   | exec '!tmux select-pane -L %i' | else | exec 'wincmd h' | endif<cr>
